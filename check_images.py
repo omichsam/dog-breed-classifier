@@ -25,6 +25,12 @@
 
 # Imports python modules
 from time import time, sleep
+import warnings
+
+# Hides torchvision's deprecation warnings about 'pretrained' in classifier.py.
+# They are harmless (the same pretrained weights are still loaded) and only
+# clutter the terminal. This must come before classifier.py is imported.
+warnings.filterwarnings("ignore", category=UserWarning, module="torchvision")
 
 # Imports print functions that check the lab
 from print_functions_for_lab_checks import *
